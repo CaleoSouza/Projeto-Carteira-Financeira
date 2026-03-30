@@ -1,0 +1,210 @@
+
+
+Arquivos estrura a ser usada:
+
+Estrutura de Arquivos (Boas Práticas)
+Você precisará de uma arquitetura que separe a Interface (Frontend), a Lógica de Servidor (Backend) e a Persistência (Banco de Dados).
+/
+├── index.html # Página principal com o Resumo Geral e o Login.
+├── /pages/
+│ ├── janeiro.html # Modelo (template) da estrutura mensal.
+│ ├── fevereiro.html # Modelo (template) da estrutura mensal.
+│ └── ...
+├── /assets/
+│ ├── /css/
+│ │ ├── style.css # Estilos CSS gerais para todo o site.
+│ │ └── reset.css # (Opcional) Para padronizar a exibição nos navegadores.
+│ ├── /js/
+│ │ ├── main.js # Lógica de manipulação do DOM e chamadas de API (Frontend).
+│ │ └── utils.js # Funções utilitárias (cálculos, formatação).
+│ └── /img/
+│ └── logo.png # Imagens/ícones.
+└── /server/ # (Opcional, mas recomendado se for usar um Backend próprio)
+├── server.js # Código do servidor (Node.js/Express, Python/Flask, etc.).
+├── /routes/ # Define os endpoints da API (e.g., /api/users, /api/transactions).
+│ ├── user.routes.js
+│ └── finance.routes.js
+├── /models/ # Define a estrutura dos dados (como as tabelas do banco).
+│ ├── User.js
+│ └── Transaction.js
+└── /db/
+└── db.config.js # Configuração de conexão com o Banco de Dados.
+
+
+-----------
+
+paginas dos meses:
+
+Janeiro.html,
+Fevereiro.html,
+Março.html,
+Abril.html,
+Maio.html,
+Junho.html,
+Julho.html,
+Agosto.html,
+Setembro.html,
+Outubro.html,
+Novembro.html,
+Dezembro.html.
+
+--------------
+
+[...] os conchetes são exemplos de botões.
+|...| são blocos (box)
+
+estrutura do index.html (Início)
+
+parte visual do resumo das outras paginas:
+
+
+
+Carteira Financeira                                              Início   Bolsa   Bancos
+
+
+Resumo Geral
+
+|  Patrimonio Total    |    Total  Bolsa de Valores    |   Total Renda Fixa      |
+|  R$ 00.000,00        |    R$ 00.000,00               |   R$ 00.000,00          |
+
+|  Gastos Anual        |    Média de Gastos Mensal     |   Média de Inv. Mensal  |
+|  R$ 00.000,00        |    R$ 00.000,00               |   R$ 00.000,00          |
+
+
+ Janeiro Fevereiro Março Abril Maio Junho Julho Agosto Setembro Outubro Novembro Dezembro
+ 
+
+---------------
+
+
+
+Janeiro.html
+
+
+ Janeiro 2025
+
+|  Salário                |    Fatura Cartão     |     Despesas Fixas     |    Investimentos Total   |   Montante Gastos   |
+|  R$ 4.500,00 [editar]   |    R$ 322,00         |     R$ 251,00          |    R$ 3.300,00           |   R$ 4.373,00       |
+|  Total R$ 5.400,00      |
+
+
+|  Extras [+]             |    Fatura Anterior - Pago    |     Sobras         |   Sobras Anteriores   |
+|  R$ 150,00  [editar]    |    R$ 500,00       - [✓]     |     R$ 1.027,00    |   R$ 200,00           |
+|  R$ 50,00   [editar]    |    
+|  R$ 500,00  [editar]    |
+
+
+ 
+|  Conta Digital [+]                            |   Cartão de Crédito [+]                       |   Ivestimentos [+]                              |
+|  Nome      -    Pago  -    Valor              |   Nome     - Creditado -  Valor               |   Nome    - Creditado -    Valor                |
+|  Energia   -    [✓]    -  R$ 72,00  [editar]  |   Compras  -    [✓]  -  R$ 72,00  [editar]    |   Sofisa  -    [✓]    -  R$ 3.000,00  [editar]  |
+|  Internet  -    [✓]    -  R$ 79,00  [editar]  |   Gasolina -    [✓]  -  R$ 150,00 [editar]    |   Rico    -    [✓]    -  R$ 200,00    [editar]  |
+|  Cabelo    -    [ ]    -  R$ 72,00  [editar]  |   Compras  -    [ ]  -  R$ 120,00 [editar]    |   Grão    -    [✓]    -  R$ 100,00    [editar]  |
+|  Faculdade -    [✓]    -  R$ 100,00 [editar]  |   Camiseta -    [ ]  -  R$ 25,00  [editar]    |   Cap     -    [ ]    -  R$ 33,00     [editar]  |
+|  Telefone  -    [ ]    -  R$ 25,00  [editar]  |   TV       -    [✓]  -  R$ 100,00 [editar]    |   Binance -    [ ]    -  R$ 100,00    [editar]  |
+|  TOTAL     -    [✓]    -  R$ 348,00 [editar]  |   TOTAL    -    [✓]  -  R$ 467,00 [editar]    |   TOTAL   -    [✓]    -  R$ 3.433,00  [editar]  | 
+
+
+
+
+----------
+
+
+OBS: quando [✓] é confimando a entrada do total, [ ] não é firmado o valor para o total.
+
+*Calculo e lógica dos itens acima como funciona:
+
+ - Salário > Total é a soma de (Extras + Sobras Anteriores + Salário) 700,00 + 200,00 + 4.500,00 = 5.400,00.
+ - Fatura Cartão > é a soma de Cartão de Crédito, apenas com confirmação [✓], 72,00 + 150,00 + 100,00 = 322,00.
+ - Despesas Fixas > é a soma de Conta Digital, apenas com confirmação [✓], 72,00 + 79,00 + 100,00 = 251,00.
+ - Investimentos Total > é a soma de Investimentos, apenas com confirmação [✓], 3.000,00 + 200,00 + 100,00 = 3.300,00.
+ - Montante Gastos > é a soma de (Fatura Cartão + Despesas Fixas + Investimentos Total + Fatura Anterior com confirmação [✓]) 322,00 + 251,00 + 3.300,00 + 500,00 = 4.373,00. 
+ - Extras > é onde entra rendas extras é adicionado com o botão [+] soma 150,00 + 50,00 + 500,00 = 700,00. ok
+ - Fatura Anterior > é o valor da fatura do mês passado.
+ - Sobras > é a subtração do (Salário Total - Montante Gastos) 5.400,00 - 4.373,00 = 1.027,00
+ - Sobras Anteriores > é a sobra do mês passado.
+ -
+
+
+---------------
+Exemplo como ficaria em Fevereiro:
+
+Fevereiro.html
+
+
+ Fevereiro 2025
+
+|  Salário                |    Fatura Cartão     |     Despesas Fixas     |    Investimentos Total   |   Montante Gastos   |
+|  R$ 4.500,00 [editar]   |    R$ 400,00         |     R$ 326,00          |    R$ 3.333,00           |   R$ 4.381.00       |
+|  Total R$ 6.127,00      |
+
+
+|  Extras [+]             |    Fatura Anterior - Pago    |     Sobras         |   Sobras Anteriores   |
+|  R$ 50,00   [editar]    |    R$ 322,00       - [✓]     |     R$ 1.746,00    |   R$ 1.027,00         |
+|  R$ 50,00   [editar]    |    
+|  R$ 500,00  [editar]    |
+
+
+ 
+|  Conta Digital [+]                            |   Cartão de Crédito [+]                       |   Ivestimentos [+]                              |
+|  Nome      -    Pago  -    Valor              |   Nome     - Creditado -  Valor               |   Nome    - Creditado -    Valor                |
+|  Energia   -    [✓]    -  R$ 75,00  [editar]  |   Compras  -    [✓]  -  R$ 100,00 [editar]    |   Sofisa  -    [✓]    -  R$ 3.100,00  [editar]  |
+|  Internet  -    [✓]    -  R$ 79,00  [editar]  |   Gasolina -    [✓]  -  R$ 150,00 [editar]    |   Rico    -    [✓]    -  R$ 100,00    [editar]  |
+|  Cabelo    -    [✓]    -  R$ 72,00  [editar]  |   Compras  -    [✓]  -  R$ 150,00 [editar]    |   Grão    -    [✓]    -  R$ 100,00    [editar]  |
+|  Faculdade -    [✓]    -  R$ 100,00 [editar]  |   Camiseta -    [ ]  -  R$ 25,00  [editar]    |   Cap     -    [✓]    -  R$ 33,00     [editar]  |
+|  Telefone  -    [ ]    -  R$ 25,00  [editar]  |   TV       -    [ ]  -  R$ 100,00 [editar]    |   Binance -    [ ]    -  R$ 100,00    [editar]  |
+|  TOTAL     -    [✓]    -  R$ 351,00 [editar]  |   TOTAL    -    [✓]  -  R$ 525,00 [editar]    |   TOTAL   -    [✓]    -  R$ 3.433,00  [editar]  | 
+
+
+
+
+----------
+
+Inicialização do index.html
+janela de login
+
+Carteira Financeira
+
+Login de Usuário
+Nome: admin
+Senha: admin
+
+(o usuário é admin é o gerenciador de tudo, ele pode redefinir senha e usuários
+controle para ver os usuários cadastrados)
+
+nesse login tera um visual bem simples.
+
+terá a viasualuzação dos usuários com a opção de editar, excluir, criar e redefinir senha.
+
+essa area estará em uma sessão no index, stules e main.
+bem organizado.
+
+--------------------
+
+Com a Página Janeiro.html funcionando corretamente, crie as novas paginas com a mesma estrutura de janeiro para 
+Fevereiro.html,
+Março.html,
+Abril.html,
+Maio.html,
+Junho.html,
+Julho.html,
+Agosto.html,
+Setembro.html,
+Outubro.html,
+Novembro.html,
+Dezembro.html.
+
+Detalhe importante! 
+
+Exemplo:
+"Fartura Cartão" de Janeiro 322,00 vai para "Fatura Anterior" de Fevereiro.
+
+"Sobras" de Janeiro 1.027,00 vai para "Sobras Anteriores" de Fevereiro.
+
+-
+
+Crie um botão "Voltar" nas paginas dos meses.
+
+Ação do botão "Voltar" vai voltar pra a pagina inicial mostrando o Resumo. NÃO para o login!.
+------------------------------
+
